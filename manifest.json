@@ -1,0 +1,22 @@
+{
+  "name": "H30 — Habit Tracker",
+  "short_name": "H30",
+  "description": "Calculadora camuflaje con habit tracker de 30 días",
+  "start_url": "/h30-pwa/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect fill='%23000' width='192' height='192' rx='24'/%3E%3Ctext x='96' y='120' font-size='80' fill='%23ff9f0a' text-anchor='middle' font-family='system-ui'%3E30%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect fill='%23000' width='512' height='512' rx='64'/%3E%3Ctext x='256' y='320' font-size='220' fill='%23ff9f0a' text-anchor='middle' font-family='system-ui'%3E30%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

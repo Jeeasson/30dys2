@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="H30 - Calculadora adaptativa con habit tracker">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="H30">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect fill='%23000' width='192' height='192' rx='24'/%3E%3Ctext x='96' y='120' font-size='80' fill='%23ff9f0a' text-anchor='middle' font-family='system-ui'%3E30%3C/text%3E%3C/svg%3E">
+<title>H30</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<h1 class="sr-only">H30 — Calculadora adaptativa con habit tracker</h1>
+<div id="root">
+
+<!-- ═══ CALCULADORA ═══ -->
+<div id="calc-screen">
+  <div class="c-display">
+    <div class="c-hist" id="c-hist"></div>
+    <div class="c-num" id="c-num">0</div>
+  </div>
+  <div class="c-btns">
+    <button class="cb fn" data-action="clear"><span>AC</span></button>
+    <button class="cb fn" data-action="sign"><span>+/-</span></button>
+    <button class="cb fn" data-action="percent"><span>%</span></button>
+    <button class="cb op" id="op-div" data-action="op" data-op="/"><span>÷</span></button>
+
+    <button class="cb num" data-action="num" data-val="7"><span>7</span></button>
+    <button class="cb num" data-action="num" data-val="8"><span>8</span></button>
+    <button class="cb num" data-action="num" data-val="9"><span>9</span></button>
+    <button class="cb op" id="op-mul" data-action="op" data-op="×"><span>×</span></button>
+
+    <button class="cb num" data-action="num" data-val="4"><span>4</span></button>
+    <button class="cb num" data-action="num" data-val="5"><span>5</span></button>
+    <button class="cb num" data-action="num" data-val="6"><span>6</span></button>
+    <button class="cb op" id="op-sub" data-action="op" data-op="-"><span>−</span></button>
+
+    <button class="cb num" data-action="num" data-val="1"><span>1</span></button>
+    <button class="cb num" data-action="num" data-val="2"><span>2</span></button>
+    <button class="cb num" data-action="num" data-val="3"><span>3</span></button>
+    <button class="cb op" id="op-add" data-action="op" data-op="+"><span>+</span></button>
+
+    <button class="cb num zero" data-action="num" data-val="0"><span>0</span></button>
+    <button class="cb num" data-action="dot"><span>.</span></button>
+    <button class="cb eq" data-action="eq"><span>=</span></button>
+  </div>
+</div>
+
+<!-- ═══ H30 ═══ -->
+<div id="h30-screen">
+  <header>
+    <div class="hlogo">
+      <div class="hlogo-sq">H30</div>
+      <div><h2>H30</h2><p id="sync-lbl">listo</p></div>
+    </div>
+    <div class="scr-ttl" id="scr-ttl">REGISTRO</div>
+    <div style="display:flex;gap:8px">
+      <button class="hbtn" onclick="exportJSON()" title="Exportar datos">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="swipe-outer" id="swipe-outer">
+    <div class="swipe-track" id="swipe-track">
+      <div class="screen" id="s0"></div>
+      <div class="screen" id="s1"></div>
+      <div class="screen" id="s2"></div>
+    </div>
+
+    <div class="timer-overlay" id="timer-overlay">
+      <div class="timer-box">
+        <div class="t-name" id="t-name">ACTIVIDAD</div>
+        <div class="t-circle">
+          <svg class="t-svg" viewBox="0 0 100 100">
+            <circle class="t-track" cx="50" cy="50" r="44"/>
+            <circle class="t-prog" cx="50" cy="50" r="44" id="t-prog" stroke-dasharray="276.46" stroke-dashoffset="0"/>
+          </svg>
+          <div class="t-time" id="t-time">00:00</div>
+        </div>
+        <div class="t-actions">
+          <button class="tbtn" onclick="stopTimer()">Cancelar</button>
+          <button class="tbtn p" id="t-toggle" onclick="toggleTimer()">Pausar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-backdrop" id="panel-backdrop" onclick="closePanel()"></div>
+    <div class="panel" id="panel">
+      <div class="panel-section">
+        <div class="psect-title">Vista</div>
+        <div class="pscr-btns">
+          <button class="pscr-btn" id="pb0" onclick="panelGo(0)">Stats</button>
+          <button class="pscr-btn on" id="pb1" onclick="panelGo(1)">Registro</button>
+          <button class="pscr-btn" id="pb2" onclick="panelGo(2)">Cats</button>
+        </div>
+      </div>
+      <div class="panel-section">
+        <div class="psect-title">Hábitos</div>
+        <div id="habit-list"></div>
+        <button class="hadd-btn" onclick="addHabit()">+ añadir hábito</button>
+      </div>
+      <div class="panel-section">
+        <div class="psect-title">Datos</div>
+        <div class="paction-btns">
+          <button class="pabtn" onclick="exportJSON();closePanel()">Exportar JSON</button>
+          <button class="pabtn danger" onclick="resetMonth()">Reset mes</button>
+        </div>
+        <button class="lock-btn" onclick="lockApp()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Bloquear / Salir
+        </button>
+      </div>
+    </div>
+    <button class="fab" id="fab" onclick="togglePanel()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+    </button>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+</div>
+
+</div>
+
+<script src="js/calc.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
